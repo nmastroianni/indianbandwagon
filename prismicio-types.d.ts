@@ -222,18 +222,8 @@ export interface LayoutDocumentDataSocialMediaItem {
    * - **Documentation**: https://prismic.io/docs/fields/select
    */
   platform: prismic.SelectField<
-    'Facebook' | 'Instagram' | 'LinkedIn' | 'TikTok' | 'YouTube'
+    'Facebook' | 'Instagram' | 'LinkedIn' | 'TikTok' | 'YouTube' | 'Google'
   >
-
-  /**
-   * Label field in *Layout → Social Media*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: layout.social_media[].label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  label: prismic.KeyTextField
 
   /**
    * Link field in *Layout → Social Media*
@@ -243,7 +233,13 @@ export interface LayoutDocumentDataSocialMediaItem {
    * - **API ID Path**: layout.social_media[].link
    * - **Documentation**: https://prismic.io/docs/fields/link
    */
-  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>
+  link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    'default' | 'secondary' | 'ghost' | 'outline' | 'destructive' | 'link'
+  >
 }
 
 type LayoutDocumentDataSlices1Slice =
@@ -300,15 +296,15 @@ interface LayoutDocumentData {
       'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link'
     >
   > /**
-   * Privacy Label field in *Layout*
+   * Nonprofit Statement field in *Layout*
    *
-   * - **Field Type**: Text
+   * - **Field Type**: Rich Text
    * - **Placeholder**: *None*
-   * - **API ID Path**: layout.privacy_label
+   * - **API ID Path**: layout.nonprofit_statement
    * - **Tab**: Footer
-   * - **Documentation**: https://prismic.io/docs/fields/text
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
-  privacy_label: prismic.KeyTextField
+  nonprofit_statement: prismic.RichTextField
 
   /**
    * Privacy Link field in *Layout*

@@ -62,7 +62,7 @@ const Navbar = ({ logo, navigation, cta_link, site_title }: NavbarProps) => {
                 width={60}
               />
             ) : (
-              <p className="p-1.5 font-bold text-primary dark:text-sidebar-primary">
+              <p className="dark:text- p-1.5 font-bold text-primary">
                 {site_title}
               </p>
             )}
@@ -98,7 +98,9 @@ const Navbar = ({ logo, navigation, cta_link, site_title }: NavbarProps) => {
                 </PrismicNextLink>
               </Button>
             )}
-            <ThemeToggle />
+            <span className="hidden lg:inline">
+              <ThemeToggle />
+            </span>
           </div>
         </div>
       </Section>

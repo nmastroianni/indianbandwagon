@@ -11,6 +11,7 @@ import {
 import { Button, buttonVariants } from '@/components/ui/button'
 import { isFilled, KeyTextField, LinkField } from '@prismicio/client'
 import { PrismicNextLink } from '@prismicio/next'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 type MobileMenuProps = {
   className?: string
@@ -28,7 +29,7 @@ const MobileMenu = ({
   return (
     <div className={cn('text-primary-foreground md:hidden', className)}>
       <Sheet>
-        <SheetTrigger className={cn(buttonVariants({ variant: 'link' }))}>
+        <SheetTrigger className={cn(buttonVariants({ variant: 'default' }))}>
           <MenuIcon />
           <span className="sr-only">Open Menu</span>
         </SheetTrigger>
@@ -39,8 +40,16 @@ const MobileMenu = ({
                 {site_title}
               </SheetTitle>
             )}
+            <div className="flex justify-center pt-6">
+              <div className="text-center">
+                <p className="pb-6 text-primary-foreground">
+                  Change Light/Dark Mode
+                </p>
+                <ThemeToggle />
+              </div>
+            </div>
           </SheetHeader>
-          <ul className="mt-8 grid gap-y-4">
+          <ul className="grid gap-y-4">
             <li>
               <SheetClose className="flex justify-center" asChild>
                 <Button asChild>

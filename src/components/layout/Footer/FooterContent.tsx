@@ -11,6 +11,17 @@ import { PrismicNextLink } from '@prismicio/next'
 import { CopyrightIcon } from 'lucide-react'
 import Copyright from './Copyright'
 import React from 'react'
+import {
+  FaLinkedinIn,
+  FaFacebookF,
+  FaInstagram,
+  FaTiktok,
+  FaYoutube,
+  FaGoogle,
+} from 'react-icons/fa6'
+import { isFilled } from '@prismicio/client'
+import { Button } from '@/components/ui/button'
+import { PrismicRichText } from '@/components/typography/PrismicRichText'
 
 type FooterContentProps = {
   data: LayoutDocumentData
@@ -20,21 +31,143 @@ const FooterContent = ({
   data,
   settings,
 }: FooterContentProps): React.JSX.Element => {
+  const { privacy_link, copyright, social_media } = data
   return (
-    <Section
-      as="footer"
-      className="bg-primary text-primary-foreground dark:bg-primary/40"
-    >
+    <Section as="footer" className="bg-primary text-primary-foreground">
       <SliceZone components={components} slices={data.slices1} />
-
+      {isFilled.group(social_media) && (
+        <div className="flex justify-center gap-4 py-6">
+          {social_media.map((platform, i) => {
+            if (platform.platform === 'LinkedIn') {
+              return (
+                <Button asChild key={`platform-${platform.platform}-${i}`}>
+                  <PrismicNextLink
+                    field={platform.link}
+                    title={platform.link.text}
+                    aria-label={platform.link.text}
+                  >
+                    <FaLinkedinIn className="size-10" />
+                    {platform.link.text && (
+                      <span className="sr-only">{platform.link.text}</span>
+                    )}
+                  </PrismicNextLink>
+                </Button>
+              )
+            } else if (platform.platform === 'Facebook') {
+              return (
+                <Button
+                  asChild
+                  key={`platform-${platform.platform}-${i}`}
+                  size="icon"
+                  variant={platform.link.variant}
+                >
+                  <PrismicNextLink
+                    field={platform.link}
+                    title={platform.link.text}
+                    aria-label={platform.link.text}
+                  >
+                    <FaFacebookF />
+                    {platform.link.text && (
+                      <span className="sr-only">{platform.link.text}</span>
+                    )}
+                  </PrismicNextLink>
+                </Button>
+              )
+            } else if (platform.platform === 'Instagram') {
+              return (
+                <Button
+                  asChild
+                  key={`platform-${platform.platform}-${i}`}
+                  variant={platform.link.variant}
+                  size="icon"
+                >
+                  <PrismicNextLink
+                    field={platform.link}
+                    title={platform.link.text}
+                    aria-label={platform.link.text}
+                  >
+                    <FaInstagram />
+                    {platform.link.text && (
+                      <span className="sr-only">{platform.link.text}</span>
+                    )}
+                  </PrismicNextLink>
+                </Button>
+              )
+            } else if (platform.platform === 'TikTok') {
+              return (
+                <Button
+                  asChild
+                  key={`platform-${platform.platform}-${i}`}
+                  variant={platform.link.variant}
+                  size="icon"
+                >
+                  <PrismicNextLink
+                    field={platform.link}
+                    title={platform.link.text}
+                    aria-label={platform.link.text}
+                  >
+                    <FaTiktok />
+                    {platform.link.text && (
+                      <span className="sr-only">{platform.link.text}</span>
+                    )}
+                  </PrismicNextLink>
+                </Button>
+              )
+            } else if (platform.platform === 'Google') {
+              return (
+                <Button
+                  asChild
+                  key={`platform-${platform.platform}-${i}`}
+                  variant={platform.link.variant}
+                  size="icon"
+                >
+                  <PrismicNextLink
+                    field={platform.link}
+                    title={platform.link.text}
+                    aria-label={platform.link.text}
+                  >
+                    <FaGoogle />
+                    {platform.link.text && (
+                      <span className="sr-only">{platform.link.text}</span>
+                    )}
+                  </PrismicNextLink>
+                </Button>
+              )
+            } else {
+              return (
+                <Button
+                  asChild
+                  key={`platform-${platform.platform}-${i}`}
+                  variant={platform.link.variant}
+                  size="icon"
+                >
+                  <PrismicNextLink
+                    field={platform.link}
+                    title={platform.link.text}
+                    aria-label={platform.link.text}
+                  >
+                    <FaYoutube />
+                    {platform.link.text && (
+                      <span className="sr-only">{platform.link.text}</span>
+                    )}
+                  </PrismicNextLink>
+                </Button>
+              )
+            }
+          })}
+        </div>
+      )}
+      <div className="mx-auto prose prose-sm py-3 text-primary-foreground">
+        <PrismicRichText field={data.nonprofit_statement} />
+      </div>
       <div className="my-4 text-center lg:my-8">
-        <PrismicNextLink field={data.privacy_link}>
-          {data.privacy_label}
+        <PrismicNextLink field={privacy_link}>
+          {privacy_link.text ? privacy_link.text : 'Missing Privacy Link Text'}
         </PrismicNextLink>
       </div>
       <div className="text-center text-xs lg:text-sm">
-        {data.copyright} <CopyrightIcon className="inline w-3 pb-1" />{' '}
-        <Copyright /> {settings.site_title}
+        {copyright} <CopyrightIcon className="inline w-3 pb-1" /> <Copyright />{' '}
+        {settings.site_title}
       </div>
     </Section>
   )

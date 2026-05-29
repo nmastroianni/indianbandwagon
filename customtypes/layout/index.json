@@ -53,11 +53,13 @@
       }
     },
     "Footer": {
-      "privacy_label": {
-        "type": "Text",
+      "nonprofit_statement": {
+        "type": "StructuredText",
         "config": {
-          "label": "Privacy Label",
-          "placeholder": ""
+          "label": "Nonprofit Statement",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "single": "hyperlink,strong,em,paragraph"
         }
       },
       "privacy_link": {
@@ -65,7 +67,8 @@
         "config": {
           "label": "Privacy Link",
           "placeholder": "",
-          "select": null
+          "select": null,
+          "allowText": true
         }
       },
       "copyright": {
@@ -91,15 +94,9 @@
                   "Instagram",
                   "LinkedIn",
                   "TikTok",
-                  "YouTube"
+                  "YouTube",
+                  "Google"
                 ]
-              }
-            },
-            "label": {
-              "type": "Text",
-              "config": {
-                "label": "Label",
-                "placeholder": ""
               }
             },
             "link": {
@@ -107,7 +104,17 @@
               "config": {
                 "label": "Link",
                 "placeholder": "",
-                "select": null
+                "select": null,
+                "allowTargetBlank": true,
+                "allowText": true,
+                "variants": [
+                  "default",
+                  "secondary",
+                  "ghost",
+                  "outline",
+                  "destructive",
+                  "link"
+                ]
               }
             }
           }
