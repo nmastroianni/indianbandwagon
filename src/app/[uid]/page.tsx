@@ -62,7 +62,7 @@ export default async function Page(props: {
       <Heading
         as="h1"
         size="6xl"
-        className="mx-auto my-8 max-w-(--breakpoint-lg) px-2 md:px-6 lg:my-12 lg:text-center"
+        className="mx-auto my-8 max-w-(--breakpoint-lg) scroll-mt-12 px-2 md:px-6 lg:my-12 lg:text-center"
       >
         {asText(page.data.title)}
       </Heading>

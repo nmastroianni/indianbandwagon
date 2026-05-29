@@ -157,10 +157,10 @@ const FooterContent = ({
           })}
         </div>
       )}
-      <div className="mx-auto prose prose-sm py-3 text-primary-foreground">
+      <div className="mx-auto prose prose-sm text-primary-foreground">
         <PrismicRichText field={data.nonprofit_statement} />
       </div>
-      <div className="my-4 text-center lg:my-8">
+      <div className="my-4 text-center lg:my-4">
         <PrismicNextLink field={privacy_link}>
           {privacy_link.text ? privacy_link.text : 'Missing Privacy Link Text'}
         </PrismicNextLink>
@@ -168,6 +168,13 @@ const FooterContent = ({
       <div className="text-center text-xs lg:text-sm">
         {copyright} <CopyrightIcon className="inline w-3 pb-1" /> <Copyright />{' '}
         {settings.site_title}
+      </div>
+      <div className="mx-auto prose prose-sm p-6 text-center text-primary-foreground">
+        <p>
+          {`P.O. Box ${settings.legal_po_box} `}
+          <br />
+          {`${settings.locality}, NJ ${settings.legal_postal_code}`}
+        </p>
       </div>
     </Section>
   )

@@ -62,7 +62,7 @@ const Navbar = ({ logo, navigation, cta_link, site_title }: NavbarProps) => {
                 width={60}
               />
             ) : (
-              <p className="dark:text- p-1.5 font-bold text-primary">
+              <p className="p-1.5 font-bold text-primary dark:text-destructive">
                 {site_title}
               </p>
             )}

@@ -601,7 +601,137 @@ interface SettingsDocumentData {
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
-  site_meta_image: prismic.ImageField<never>
+  site_meta_image: prismic.ImageField<never> /**
+   * Country field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.country
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  country: prismic.KeyTextField
+
+  /**
+   * Legal Address PO Box field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.legal_po_box
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  legal_po_box: prismic.KeyTextField
+
+  /**
+   * Locality field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.locality
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  locality: prismic.KeyTextField
+
+  /**
+   * Legal Postal Code field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.legal_postal_code
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  legal_postal_code: prismic.KeyTextField
+
+  /**
+   * School Street Address field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.school_street_address
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  school_street_address: prismic.KeyTextField
+
+  /**
+   * School Postal Code field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.school_postal_code
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  school_postal_code: prismic.KeyTextField
+
+  /**
+   * Email field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.email
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  email: prismic.KeyTextField
+
+  /**
+   * Founding Date field in *Settings*
+   *
+   * - **Field Type**: Date
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.founding_date
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/date
+   */
+  founding_date: prismic.DateField
+
+  /**
+   * Legal Name field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.legal_name
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  legal_name: prismic.KeyTextField
+
+  /**
+   * Logo field in *Settings*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.logo
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  logo: prismic.ImageField<never>
+
+  /**
+   * Nonprofit Status field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.nonprofit_status
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  nonprofit_status: prismic.KeyTextField
+
+  /**
+   * Tax ID field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.tax_id
+   * - **Tab**: Schema
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  tax_id: prismic.KeyTextField
 }
 
 /**
