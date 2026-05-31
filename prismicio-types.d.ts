@@ -126,6 +126,7 @@ export type FooterMultiColumnDocument<Lang extends string = string> =
   >
 
 type HomepageDocumentDataSlicesSlice =
+  | EventsSlice
   | CarouselSlice
   | FaqSlice
   | ProcessSlice
@@ -374,6 +375,7 @@ export type LayoutDocument<Lang extends string = string> =
   >
 
 type PageDocumentDataSlicesSlice =
+  | EventsSlice
   | FormSlice
   | ContentIndexSlice
   | FeaturesSlice
@@ -986,6 +988,116 @@ export type ContentIndexSlice = prismic.SharedSlice<
   'content_index',
   ContentIndexSliceVariation
 >
+
+/**
+ * Primary content in *Events → Default → Primary*
+ */
+export interface EventsSliceDefaultPrimary {
+  /**
+   * Heading field in *Events → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: events.default.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField
+
+  /**
+   * Description field in *Events → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: events.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField
+
+  /**
+   * Days Ahead field in *Events → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: How many days ahead to show?
+   * - **API ID Path**: events.default.primary.days_ahead
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  days_ahead: prismic.NumberField
+}
+
+/**
+ * Default variation for Events Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EventsSliceDefault = prismic.SharedSliceVariation<
+  'default',
+  Simplify<EventsSliceDefaultPrimary>,
+  never
+>
+
+/**
+ * Primary content in *Events → Events Grid → Primary*
+ */
+export interface EventsSliceEventsGridPrimary {
+  /**
+   * Heading field in *Events → Events Grid → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: events.eventsGrid.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField
+
+  /**
+   * Description field in *Events → Events Grid → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: events.eventsGrid.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField
+
+  /**
+   * Days Ahead field in *Events → Events Grid → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: How many days ahead to show?
+   * - **API ID Path**: events.eventsGrid.primary.days_ahead
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  days_ahead: prismic.NumberField
+}
+
+/**
+ * Events Grid variation for Events Slice
+ *
+ * - **API ID**: `eventsGrid`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EventsSliceEventsGrid = prismic.SharedSliceVariation<
+  'eventsGrid',
+  Simplify<EventsSliceEventsGridPrimary>,
+  never
+>
+
+/**
+ * Slice variation for *Events*
+ */
+type EventsSliceVariation = EventsSliceDefault | EventsSliceEventsGrid
+
+/**
+ * Events Shared Slice
+ *
+ * - **API ID**: `events`
+ * - **Description**: Events
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EventsSlice = prismic.SharedSlice<'events', EventsSliceVariation>
 
 /**
  * Item in *Faq → Default → Primary → Questions*
@@ -2321,6 +2433,12 @@ declare module '@prismicio/client' {
       ContentIndexSliceDefaultPrimary,
       ContentIndexSliceVariation,
       ContentIndexSliceDefault,
+      EventsSlice,
+      EventsSliceDefaultPrimary,
+      EventsSliceEventsGridPrimary,
+      EventsSliceVariation,
+      EventsSliceDefault,
+      EventsSliceEventsGrid,
       FaqSlice,
       FaqSliceDefaultPrimaryQuestionsItem,
       FaqSliceDefaultPrimary,
