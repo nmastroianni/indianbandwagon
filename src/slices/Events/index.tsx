@@ -85,6 +85,7 @@ const Events = async ({ slice }: EventsProps) => {
                         weekday: 'long',
                         month: 'long',
                         day: 'numeric',
+                        timeZone: 'America/New_York',
                       })}
                     </div>
                     <CardTitle className="line-clamp-2 text-lg font-bold tracking-tight">
@@ -94,6 +95,7 @@ const Events = async ({ slice }: EventsProps) => {
                       {eventDate.toLocaleTimeString('en-US', {
                         hour: '2-digit',
                         minute: '2-digit',
+                        timeZone: 'America/New_York',
                       })}
                       {event.location && ` • 📍 ${event.location}`}
                     </CardDescription>
