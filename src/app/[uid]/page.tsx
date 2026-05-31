@@ -93,6 +93,8 @@ export async function generateMetadata(props: {
       images: [
         page.data.meta_image.url || settings.data.site_meta_image.url || '',
       ],
+      description:
+        page.data.meta_description || settings.data.site_meta_description || '',
     },
     alternates: {
       canonical: `https://${settings.data.domain || `example.com`}${page.url}`,
