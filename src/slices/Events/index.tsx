@@ -183,6 +183,7 @@ const Events = async ({ slice }: EventsProps) => {
                               {eventDate.toLocaleTimeString('en-US', {
                                 hour: '2-digit',
                                 minute: '2-digit',
+                                timeZone: 'America/New_York',
                               })}
                               {event.location && ` • 📍 ${event.location}`}
                             </CardDescription>
